@@ -1,0 +1,19 @@
+=== final   Thu Nov 26 09:19:28 PM CET 2026   commit 6db918643b
+workers=4 duration=20s slow_clients=50@1M fast_clients=5
+
+idle RSS: 69 MiB
+[1] HTTP/1.1 hits, 1 KiB, 64 connections
+    req/s=82197.33  transfer/s=101.08MB  p50=688.00us  p99=1.82ms  
+[2] HTTP/1.1 hits, 30 MiB, 16 connections
+    req/s=230.01  transfer/s=6.75GB  p50=69.13ms  p99=140.88ms  
+    peak RSS so far: 106 MiB
+[3] HTTP/2 hits, 1 KiB, 64 connections x 10 streams
+    finished in 1.95s, 102514.74 req/s, 103.73MB/s
+    requests: 200000 total, 200000 started, 200000 done, 200000 succeeded, 0 failed, 0 errored, 0 timeout
+
+[4] 50 slow clients (@1M/s) + 5 fast on one 30 MiB miss
+    complete downloads: 55 / 55
+    fast clients' time: 0.0s 0.0s 0.0s 0.0s 0.0s 
+    RSS before: 69 MiB   max sampled: 104 MiB   peak (VmHWM): 104 MiB
+
+Results: /home/filip/bench-results/final-20261126-211928

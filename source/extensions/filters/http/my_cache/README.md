@@ -10,7 +10,7 @@ rychlostí, a odpojení jednoho klienta ostatní nijak neovlivní.
 - **Nikdo na nikoho nečeká.** Tělo odpovědi je v paměti jen jednou, v kusech ve kterých přišlo ve sdíleném bufferu. Každý klient z něj čte vlastním tempem a zastaví se na
   svém vlastním high-watermarku. Pomalý klient nezpomalí rychlé ani origin.
 - **Zero-copy rozesílání.** Chunky ≥ 16 KiB dostávají všichni klienti jako
-  odkazy na stejnou paměť. Jediná zbývající kopie je ta jádra do socketu.
+  odkazy na stejnou paměť. Zbývající kopie jsou jen při `onData` z upstream bufferu a  kernelu do socketu.
 - **Stahování nepatří žádnému klientovi.** První request spustí `AsyncClient`
   fetch, který vlastní cache ne klient. Všichni sloučení klienti (followers) se chovají stejně. Žádný vztah leader X follower.
 
@@ -49,7 +49,7 @@ generátor zátěže na stejném PC; podrobnosti v sekci Výkon)
 pořadí, najde `InFlight` a přidá se jako follower. Dostane kopii hlaviček a
 ukazatel na `SharedBody` a dožene stahování od bajtu 0 vlastním tempem.
 
-**Personalizovaná odpověď (`Set-Cookie`, `private`):** 
+**Personalizovaná odpověď (`Set-Cookie`, `private`, `Vary`):** 
 To se pozná až z hlaviček odpovědi. První klient odpověď dostane (tomu patří), ostatní followeři jsou
 uvolněni (`onBypass`) a pošlou vlastní request přes router. Tedy nikdo nikdy nedostane odpověď, určenou pro někoho jiného.
 
@@ -85,6 +85,7 @@ Při 4 workerech a ~86k malých hitech/s zabraly zámky cache a SharedBody (absl
 má přednost), bez `no-store`/`no-cache`/`private`/`Set-Cookie`. `Age` se
 odečítá od životnosti a při hitu se posílá klientovi. Requesty s `Cookie`,
 `Authorization`, `Range` a `If-*` cache obchází, protože bychom leakovali jejich hlavičky a nebo cacheovali nekompletní odpovědi.
+Taky se neukládají odpovědi s `Vary` a trailery.
 
 ---
 
@@ -162,7 +163,7 @@ s výchozími i malými limity. Výstupy měření a flame grafy jsou v `results
 
 ---
 
-## Co bych změnil pro produkci
+## Co bych změnil pro produkci / TODO
 
 - **Revalidace**: (`If-None-Match`/`If-Modified-Since`, odpověď 304). Bez ní
   každá expirace znamená stáhnout celé tělo znovu. Pro CDN je to největší
@@ -191,7 +192,7 @@ Celkem zhruba **55 hodin**: build na Linuxu a setup ~4-5h, studium
 Envoye a HTTP cachování ~18-22h, psaní kódu, testování a debugging ~25-30h. Čísla jsou hrubé, protože jsem se učil za chodu.
 
 Jako učitele jsem používal Clauda, který mi pomáhal hledat chyby v kompilaci a při logických chybách byl instruovaný jen napovídat. Testovací skript (`test_my_cache.py`) a benchmarkový skript (`bench.sh`) napsal Claude, já jsem dodal scénáře a výsledky jsme interpretovali společně. 
-Claude taky vygeneroval parser `max-age` v `cacheability.cc`, je to označené.
+Claude taky vygeneroval parser `max-age` v `cacheability.cc` a `postToFollowers` funkci v `in_flight.cc`. Jsou označené.
 
 ---
 
@@ -205,7 +206,10 @@ envoy -c envoy-bench.yaml --concurrency 4
 # testy (obsahují i scénáře s malými limity, yaml a flagy musí sedět)
 python3 test_my_cache.py
 # benchmark (scénáře 1–4, --perf pro flame grafy)
-CONFIG=envoy-bench.yaml ./bench.sh
+CONFIG=~/envoy-bench.yaml ./bench.sh final --perf
+# je taky potřeba vytvořit testovací soubory small.bin/mid.bin/large.bin
+# například:
+head -c 30M /dev/urandom > ~/origin/large.bin
 ```
 
 Konfigurace filtru:

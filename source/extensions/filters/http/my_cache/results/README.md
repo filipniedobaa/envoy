@@ -1,0 +1,4 @@
+- `before-C-*`: baseline `875301bf14` (sloupec „Před“ v hlavním README)
+- `after-C-*`: mezistav `f4da066e1d` (watermarky, před zero-copy)
+- `final-*`, `final2-*`: finální verze (sloupec „Po“)
+- `nighthawk-*.txt`: latence v open-loop režimu

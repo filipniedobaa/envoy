@@ -1,0 +1,299 @@
+[00:29:22.747624][1][I] Starting 4 threads / event loops. Time limit: 20 seconds.
+[00:29:22.747661][1][I] Global targets: 64 connections and 100 calls per second.
+[00:29:22.747664][1][I]    (Per-worker targets: 16 connections and 25 calls per second)
+[00:29:22.751902][1][I] goo.gle/debugproto    
+
+[00:29:22.812693][1][E] goo.gle/debugonly    
+static_resources {
+  clusters {
+    name: "0"
+    type: STATIC
+    connect_timeout {
+      seconds: 30
+    }
+    circuit_breakers {
+      thresholds {
+        max_connections {
+          value: 16
+        }
+        max_pending_requests {
+          value: 1
+        }
+        max_requests {
+          value: 100
+        }
+        max_retries {
+        }
+      }
+    }
+    load_assignment {
+      cluster_name: "0"
+      endpoints {
+        lb_endpoints {
+          endpoint {
+            address {
+              socket_address {
+                address: "127.0.0.1"
+                port_value: 10000
+              }
+            }
+          }
+        }
+      }
+    }
+    typed_extension_protocol_options {
+      key: "envoy.extensions.upstreams.http.v3.HttpProtocolOptions"
+      value {
+        [type.googleapis.com/envoy.extensions.upstreams.http.v3.HttpProtocolOptions] {
+          common_http_protocol_options {
+            max_requests_per_connection {
+              value: 4294937295
+            }
+          }
+          explicit_http_config {
+            http_protocol_options {
+            }
+          }
+        }
+      }
+    }
+  }
+  clusters {
+    name: "1"
+    type: STATIC
+    connect_timeout {
+      seconds: 30
+    }
+    circuit_breakers {
+      thresholds {
+        max_connections {
+          value: 16
+        }
+        max_pending_requests {
+          value: 1
+        }
+        max_requests {
+          value: 100
+        }
+        max_retries {
+        }
+      }
+    }
+    load_assignment {
+      cluster_name: "1"
+      endpoints {
+        lb_endpoints {
+          endpoint {
+            address {
+              socket_address {
+                address: "127.0.0.1"
+                port_value: 10000
+              }
+            }
+          }
+        }
+      }
+    }
+    typed_extension_protocol_options {
+      key: "envoy.extensions.upstreams.http.v3.HttpProtocolOptions"
+      value {
+        [type.googleapis.com/envoy.extensions.upstreams.http.v3.HttpProtocolOptions] {
+          common_http_protocol_options {
+            max_requests_per_connection {
+              value: 4294937295
+            }
+          }
+          explicit_http_config {
+            http_protocol_options {
+            }
+          }
+        }
+      }
+    }
+  }
+  clusters {
+    name: "2"
+    type: STATIC
+    connect_timeout {
+      seconds: 30
+    }
+    circuit_breakers {
+      thresholds {
+        max_connections {
+          value: 16
+        }
+        max_pending_requests {
+          value: 1
+        }
+        max_requests {
+          value: 100
+        }
+        max_retries {
+        }
+      }
+    }
+    load_assignment {
+      cluster_name: "2"
+      endpoints {
+        lb_endpoints {
+          endpoint {
+            address {
+              socket_address {
+                address: "127.0.0.1"
+                port_value: 10000
+              }
+            }
+          }
+        }
+      }
+    }
+    typed_extension_protocol_options {
+      key: "envoy.extensions.upstreams.http.v3.HttpProtocolOptions"
+      value {
+        [type.googleapis.com/envoy.extensions.upstreams.http.v3.HttpProtocolOptions] {
+          common_http_protocol_options {
+            max_requests_per_connection {
+              value: 4294937295
+            }
+          }
+          explicit_http_config {
+            http_protocol_options {
+            }
+          }
+        }
+      }
+    }
+  }
+  clusters {
+    name: "3"
+    type: STATIC
+    connect_timeout {
+      seconds: 30
+    }
+    circuit_breakers {
+      thresholds {
+        max_connections {
+          value: 16
+        }
+        max_pending_requests {
+          value: 1
+        }
+        max_requests {
+          value: 100
+        }
+        max_retries {
+        }
+      }
+    }
+    load_assignment {
+      cluster_name: "3"
+      endpoints {
+        lb_endpoints {
+          endpoint {
+            address {
+              socket_address {
+                address: "127.0.0.1"
+                port_value: 10000
+              }
+            }
+          }
+        }
+      }
+    }
+    typed_extension_protocol_options {
+      key: "envoy.extensions.upstreams.http.v3.HttpProtocolOptions"
+      value {
+        [type.googleapis.com/envoy.extensions.upstreams.http.v3.HttpProtocolOptions] {
+          common_http_protocol_options {
+            max_requests_per_connection {
+              value: 4294937295
+            }
+          }
+          explicit_http_config {
+            http_protocol_options {
+            }
+          }
+        }
+      }
+    }
+  }
+}
+stats_flush_interval {
+  seconds: 5
+}
+
+[00:29:43.451982][11][I] Stopping after 19999 ms. Initiated: 500 / Completed: 500. (Completion rate was 25.00000250000025 per second.)
+[00:29:43.461968][12][I] Stopping after 19999 ms. Initiated: 500 / Completed: 500. (Completion rate was 25.000001250000064 per second.)
+[00:29:43.471965][13][I] Stopping after 20000 ms. Initiated: 500 / Completed: 500. (Completion rate was 25 per second.)
+[00:29:43.481965][15][I] Stopping after 20000 ms. Initiated: 500 / Completed: 500. (Completion rate was 25 per second.)
+[00:29:43.833611][1][I] Done.
+Nighthawk - A layer 7 protocol benchmarking tool.
+
+benchmark_http_client.latency_2xx (2000 samples)
+  min: 0s 006ms 819us | mean: 0s 009ms 758us | max: 0s 046ms 370us | pstdev: 0s 002ms 326us
+
+  Percentile  Count       Value          
+  0.5         1000        0s 010ms 262us 
+  0.75        1500        0s 011ms 419us 
+  0.8         1601        0s 011ms 553us 
+  0.9         1800        0s 011ms 911us 
+  0.95        1900        0s 012ms 472us 
+  0.990625    1982        0s 013ms 200us 
+  0.99902344  1999        0s 035ms 117us 
+
+Queueing and connection setup latency (2000 samples)
+  min: 0s 000ms 017us | mean: 0s 000ms 032us | max: 0s 008ms 303us | pstdev: 0s 000ms 193us
+
+  Percentile  Count       Value          
+  0.5         1000        0s 000ms 025us 
+  0.75        1500        0s 000ms 030us 
+  0.8         1601        0s 000ms 031us 
+  0.9         1800        0s 000ms 033us 
+  0.95        1900        0s 000ms 034us 
+  0.990625    1982        0s 000ms 041us 
+  0.99902344  1999        0s 001ms 985us 
+
+Request start to response end (2000 samples)
+  min: 0s 006ms 818us | mean: 0s 009ms 757us | max: 0s 046ms 370us | pstdev: 0s 002ms 326us
+
+  Percentile  Count       Value          
+  0.5         1002        0s 010ms 261us 
+  0.75        1500        0s 011ms 418us 
+  0.8         1601        0s 011ms 553us 
+  0.9         1801        0s 011ms 910us 
+  0.95        1900        0s 012ms 471us 
+  0.990625    1982        0s 013ms 199us 
+  0.99902344  1999        0s 035ms 115us 
+
+Response body size in bytes (2000 samples)
+  min: 31457280 | mean: 31457280 | max: 31457280 | pstdev: 0
+
+Response header size in bytes (2000 samples)
+  min: 209 | mean: 224.46200000000007 | max: 225 | pstdev: 0.9211709938985256
+
+Initiation to completion (2000 samples)
+  min: 0s 006ms 871us | mean: 0s 009ms 810us | max: 0s 047ms 419us | pstdev: 0s 002ms 379us
+
+  Percentile  Count       Value          
+  0.5         1000        0s 010ms 297us 
+  0.75        1500        0s 011ms 468us 
+  0.8         1600        0s 011ms 599us 
+  0.9         1800        0s 011ms 952us 
+  0.95        1900        0s 012ms 516us 
+  0.990625    1982        0s 013ms 247us 
+  0.99902344  1999        0s 036ms 337us 
+
+Counter                                 Value       Per second
+benchmark.http_2xx                      2000        100.00
+cluster_manager.cluster_added           4           0.20
+default.total_match_count               4           0.20
+membership_change                       4           0.20
+runtime.load_success                    1           0.05
+runtime.override_dir_not_exists         1           0.05
+upstream_cx_http1_total                 64          3.20
+upstream_cx_rx_bytes_total              62915098884 3145754952.06
+upstream_cx_total                       64          3.20
+upstream_cx_tx_bytes_total              100000      5000.00
+upstream_rq_pending_total               4           0.20
+upstream_rq_total                       2000        100.00
+

@@ -1,0 +1,19 @@
+=== after-C   Thu Nov 26 07:54:31 PM CET 2026   commit 71d1b1d572
+workers=4 duration=20s slow_clients=50@1M fast_clients=5
+
+idle RSS: 68 MiB
+[1] HTTP/1.1 hits, 1 KiB, 64 connections
+    req/s=85572.18  transfer/s=105.23MB  p50=772.00us  p99=1.34ms  
+[2] HTTP/1.1 hits, 30 MiB, 16 connections
+    req/s=230.59  transfer/s=6.76GB  p50=68.93ms  p99=151.61ms  
+    peak RSS so far: 105 MiB
+[3] HTTP/2 hits, 1 KiB, 64 connections x 10 streams
+    finished in 1.93s, 103503.65 req/s, 104.74MB/s
+    requests: 200000 total, 200000 started, 200000 done, 200000 succeeded, 0 failed, 0 errored, 0 timeout
+
+[4] 50 slow clients (@1M/s) + 5 fast on one 30 MiB miss
+    complete downloads: 55 / 55
+    fast clients' time: 0.0s 0.0s 0.0s 0.0s 0.0s 
+    RSS before: 69 MiB   max sampled: 105 MiB   peak (VmHWM): 105 MiB
+
+Results: /home/filip/bench-results/after-C-20261126-195431

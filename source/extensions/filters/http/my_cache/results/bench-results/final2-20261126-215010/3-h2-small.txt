@@ -1,0 +1,26 @@
+starting benchmark...
+spawning thread #0: 16 total client(s). 50000 total requests
+spawning thread #1: 16 total client(s). 50000 total requests
+spawning thread #2: 16 total client(s). 50000 total requests
+spawning thread #3: 16 total client(s). 50000 total requests
+Application protocol: h2c
+progress: 10% done
+progress: 20% done
+progress: 30% done
+progress: 40% done
+progress: 50% done
+progress: 60% done
+progress: 70% done
+progress: 80% done
+progress: 90% done
+progress: 100% done
+
+finished in 1.52s, 131664.79 req/s, 133.36MB/s
+requests: 200000 total, 200000 started, 200000 done, 200000 succeeded, 0 failed, 0 errored, 0 timeout
+status codes: 200000 2xx, 0 3xx, 0 4xx, 0 5xx
+traffic: 202.57MB (212410752) total, 3.82MB (4007232) headers (space savings 90.97%), 195.31MB (204800000) data
+                     min         max         mean         sd        +/- sd
+time for request:      217us     19.60ms      4.43ms       940us    82.48%
+time for connect:      135us      1.04ms       552us       248us    59.38%
+time to 1st byte:     6.44ms     20.74ms     12.17ms      3.93ms    64.06%
+req/s           :    2057.62     2476.39     2233.66      128.64    54.69%

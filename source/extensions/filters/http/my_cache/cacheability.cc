@@ -43,9 +43,12 @@ namespace MyCacheFilter {
 bool isShareable(const Http::ResponseHeaderMap& headers) {
   static const Http::LowerCaseString kSetCookie("Set-Cookie");
   static const Http::LowerCaseString kCacheControl("cache-control");
+  static const Http::LowerCaseString kVary("vary");
 
-  if (!headers.get(kSetCookie).empty())
+  if (!headers.get(kSetCookie).empty() 
+   || !headers.get(kVary).empty())
     return false;
+
 
   auto cc_res = headers.get(kCacheControl);
   absl::string_view raw = cc_res.empty() ? "" : cc_res[0]->value().getStringView();
@@ -77,10 +80,12 @@ std::optional<LifeTimeAndAge> cacheableFor(const Http::ResponseHeaderMap& header
   static const Http::LowerCaseString kSetCookie("Set-Cookie");
   static const Http::LowerCaseString kCacheControl("cache-control");
   static const Http::LowerCaseString kAge("Age");
+  static const Http::LowerCaseString kVary("Vary");
 
   if (headers.getStatusValue() != "200")
     return std::nullopt;
-  if (!headers.get(kSetCookie).empty())
+  if (!headers.get(kSetCookie).empty()
+   || !headers.get(kVary).empty())
     return std::nullopt;
 
   auto cc_res = headers.get(kCacheControl);

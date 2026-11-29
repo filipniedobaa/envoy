@@ -18,7 +18,7 @@ LABEL="${1:?usage: ./bench.sh <label> [--perf]}"
 PERF=0; [[ "${2:-}" == "--perf" ]] && PERF=1
 
 ENVOY="${ENVOY:-$HOME/bin/envoy-opt}"
-CONFIG="${CONFIG:-$HOME/envoy_bench.yaml}"
+CONFIG="${CONFIG:-$HOME/envoy-bench.yaml}"
 WORKERS="${WORKERS:-4}"
 DURATION="${DURATION:-20s}"
 SLOW_CLIENTS="${SLOW_CLIENTS:-50}"

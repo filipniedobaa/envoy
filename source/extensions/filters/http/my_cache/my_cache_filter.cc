@@ -54,13 +54,14 @@ Http::FilterHeadersStatus MyCacheFilter::decodeHeaders(Http::RequestHeaderMap& h
   }
 
   case LookupResult::Kind::Leader: {
-    Upstream::ThreadLocalCluster* cluster = cluster_manager_.getThreadLocalCluster(
-      decoder_callbacks_->route()->routeEntry()->clusterName()
-    );
+    const auto route = decoder_callbacks_->route();
+    const Router::RouteEntry* route_entry = route ? route->routeEntry() : nullptr;
+    Upstream::ThreadLocalCluster* cluster =
+        route_entry ? cluster_manager_.getThreadLocalCluster(route_entry->clusterName())
+                    : nullptr;
     if (cluster == nullptr ||
         !lookup_result.in_flight->start(
             *cluster, Http::createHeaderMap<Http::RequestHeaderMapImpl>(headers))) {
-
       lookup_result.in_flight->fail();
     }
     return Http::FilterHeadersStatus::StopIteration;
